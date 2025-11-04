@@ -1,17 +1,42 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
+// 1. Importa tu CSS Global
+import './index.css'; 
+
+// 2. Importa tus componentes
+import App from './App';
+import Home from './pages/Home.jsx';
+import About from './pages/about.jsx';
+import Contacto from './pages/contacto.jsx';
+
+// 3. Define tus rutas
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <App />, // App.jsx es el "layout" (con Navbar y Footer)
+    children: [
+      {
+        index: true, // Home es la página por defecto en "/"
+        element: <Home />,
+      },
+      {
+        path: 'about', // Se mostrará en /about
+        element: <About />,
+      },
+      {
+        path: 'contacto', // Se mostrará en /contacto
+        element: <Contacto />,
+      },
+    ],
+  },
+]);
+
+// 4. Renderiza la aplicación
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <RouterProvider router={router} />
   </React.StrictMode>
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
